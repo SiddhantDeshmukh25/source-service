@@ -1,6 +1,10 @@
 package com.citi.source.service;
 
+import com.citi.source.model.EquitySource;
+
+import java.util.List;
+
 public interface EquityInitializer {
-    void fetchFromRcp();
+    List<EquitySource> fetchFromRcp();
     void fetchDataFromDb();
 }
