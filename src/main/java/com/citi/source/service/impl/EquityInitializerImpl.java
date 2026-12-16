@@ -2,10 +2,11 @@ package com.citi.source.service.impl;
 
 import com.citi.source.model.EquitySource;
 import com.citi.source.service.EquityInitializer;
+import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
-
 import java.util.List;
 
+@Service
 public class EquityInitializerImpl implements EquityInitializer {
 
     private final WebClient webClient;
