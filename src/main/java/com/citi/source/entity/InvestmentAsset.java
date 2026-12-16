@@ -26,9 +26,9 @@ public class InvestmentAsset {
     @OneToMany(mappedBy = "investmentAsset", cascade = CascadeType.ALL)
     List<Equity> equityList= new ArrayList<>();
 
-    @OneToMany(mappedBy = "investmentAsset")
+    @OneToMany(mappedBy = "investmentAsset",cascade = CascadeType.ALL)
     List<Bond> bondList= new ArrayList<>();
 
-    @OneToMany(mappedBy = "investmentAsset")
+    @OneToMany(mappedBy = "investmentAsset",cascade = CascadeType.ALL)
     List<AssetAdditionalData>  assetAdditionalDataList= new ArrayList<>();
 }
