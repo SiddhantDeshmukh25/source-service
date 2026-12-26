@@ -29,4 +29,5 @@ public class EquitySchedulerImpl implements EquityScheduler{
 
         return "success";
     }
+
 }

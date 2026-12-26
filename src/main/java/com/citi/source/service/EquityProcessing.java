@@ -7,5 +7,6 @@ import java.util.List;
 
 public interface EquityProcessing {
 
-    void sync(List<EquitySource> rcpData, List<InvestmentAsset> dbData);
+      void sync(List<EquitySource> rcpData, List<InvestmentAsset> dbData);
+
 }
