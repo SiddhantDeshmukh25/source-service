@@ -7,50 +7,50 @@ import com.citi.source.service.EquityProcessing;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
 public class EquityProcessingImpl implements EquityProcessing {
 
-private final AssetRepository assetRepository;
+    private final AssetRepository assetRepository;
 
     public EquityProcessingImpl(AssetRepository assetRepository) {
         this.assetRepository = assetRepository;
     }
-      @Override
+
+    @Override
     public void sync(List<EquitySource> rcpData,
                      List<InvestmentAsset> dbData) {
-        dbData.stream().collect(Collectors.groupingBy(asset->asset.)
+        Map<String, List<InvestmentAsset>> isinMap = dbData.stream().collect(Collectors.groupingBy(asset -> asset.getSymbol()));
         create(rcpData, dbData);
-        update(rcpData, dbData);
+        update(rcpData, isinMap);
         delete(rcpData, dbData);
     }
 
-   private void create(List<EquitySource> rcpData, List<InvestmentAsset> dbData) {
-       for (EquitySource equitySource : rcpData) {
-           String isin = equitySource.getIsin();
-           boolean exists = assetRepository.existsByIdentifier(isin);
-           if (!exists) {
-               InvestmentAsset investmentAsset = new InvestmentAsset();
-               investmentAsset.setIdentifier(isin);
-               investmentAsset.setSymbol(equitySource.getSymbol());
-               investmentAsset.setName(equitySource.getSecurityName());
-
-               assetRepository.save(investmentAsset);
-           }
-       }
-   }
-
-    private void update(List<EquitySource> rcpData, List<InvestmentAsset> dbData) {
+    private void create(List<EquitySource> rcpData, List<InvestmentAsset> dbData) {
         for (EquitySource equitySource : rcpData) {
             String isin = equitySource.getIsin();
-            for (InvestmentAsset investmentAsset : dbData) {
-                if (isin.equals(investmentAsset.getIdentifier())) {
-                    investmentAsset.setSymbol(equitySource.getSymbol());
-                    investmentAsset.setName(equitySource.getSecurityName());
-                    assetRepository.save(investmentAsset);
-                    break;
-                }
+            boolean exists = assetRepository.existsByIdentifier(isin);
+            if (!exists) {
+                InvestmentAsset investmentAsset = new InvestmentAsset();
+                investmentAsset.setIdentifier(isin);
+                investmentAsset.setSymbol(equitySource.getSymbol());
+                investmentAsset.setName(equitySource.getSecurityName());
+
+                assetRepository.save(investmentAsset);
+            }
+        }
+    }
+
+    private void update(List<EquitySource> rcpData, Map<String, List<InvestmentAsset>> isinMap) {
+        for (EquitySource equitySource : rcpData) {
+            String isin = equitySource.getIsin();
+            InvestmentAsset investmentAsset = isinMap.get(isin).stream().findFirst().orElse(null);
+            if (investmentAsset != null) {
+                investmentAsset.setSymbol(equitySource.getSymbol());
+                investmentAsset.setName(equitySource.getSecurityName());
+                assetRepository.save(investmentAsset);
             }
         }
     }
