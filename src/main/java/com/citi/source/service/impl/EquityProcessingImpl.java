@@ -7,6 +7,7 @@ import com.citi.source.service.EquityProcessing;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class EquityProcessingImpl implements EquityProcessing {
@@ -19,6 +20,7 @@ private final AssetRepository assetRepository;
       @Override
     public void sync(List<EquitySource> rcpData,
                      List<InvestmentAsset> dbData) {
+        dbData.stream().collect(Collectors.groupingBy(asset->asset.)
         create(rcpData, dbData);
         update(rcpData, dbData);
         delete(rcpData, dbData);
